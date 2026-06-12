@@ -1,0 +1,24 @@
+*.csv
+*.pdf
+*.gif
+*.mp4
+
+*.o
+
+
+brain
+spins
+heat_mag
+
+
+__pycache__/
+
+# 実行ファイル
+brain
+heat_mag
+spins_save
+
+
+# Mac特有の隠しファイル
+.DS_Store
+**/.DS_Store
