@@ -1,0 +1,4 @@
+.venv/
+*.gif
+*.csv
+__pycache__/
