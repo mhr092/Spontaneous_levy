@@ -27,12 +27,12 @@ lc.set_array(np.arange(n))
 ax.add_collection(lc)
 
 # 開始・終了点
-ax.scatter(x[0],  y[0],  color="green", s=30, zorder=5, label="Start")
-ax.scatter(x[-1], y[-1], color="red",   s=30, zorder=5, label="End")
+ax.scatter(x[0],  y[0],  color="green", s=10, zorder=5, label="Start")
+ax.scatter(x[-1], y[-1], color="red",   s=10, zorder=5, label="End")
 
 plt.colorbar(lc, ax=ax, label="Step")
-ax.set_xlim(-200, 200)
-ax.set_ylim(-200, 200)
+ax.set_xlim(-500-200, 500+200)
+ax.set_ylim(-500-200, 500+200)
 ax.set_aspect("equal")
 ax.set_xlabel("x", fontsize=12)
 ax.set_ylabel("y", fontsize=12)

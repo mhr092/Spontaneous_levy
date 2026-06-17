@@ -12,12 +12,13 @@
  * x, y, theta: エージェントの状態（位置と向き）
  * 戻り値: 移動したら1、左右どちらも一度も押されなければ0
  */
-int move_agent(double *x, double *y, double *theta) {
+int move_agent(double *x, double *y, double *theta, double *inputs) {
     int l_press_count = 0; // 左ボタンが押された回数 (spin == 1)
     int r_press_count = 0; // 右ボタンが押された回数 (spin == 1)
 
     // 10回のメトロポリス更新（10回のチャンス）
     for (int k = 0; k < N_MC_PER_STEP; k++) {
+        set_input(inputs);
         metropolis_sweep();
 
         // スピンが 1（活性化）なら「ボタンが押された」とみなしてカウント

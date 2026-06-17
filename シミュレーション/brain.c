@@ -31,6 +31,7 @@
 double J[N_TOTAL][N_TOTAL];
 int    spin[N_TOTAL];
 double T = 1.0;
+double H[N_TOTAL]; /* external field */
 
 /* Random number [0,1) */
 double rand_double(void) {
@@ -104,9 +105,22 @@ void init_spins(void) {
         spin[i] = (rand_double() < 0.5) ? +1 : -1;
 }
 
+/* Clear external field (spontaneous dynamics) */
+void clear_input(void) {
+    for (int i = 0; i < N_TOTAL; i++)
+        H[i] = 0.0;
+}
+ 
+/* Set external field for input neurons from sensor values [-1,+1] */
+void set_input(double *inputs) {
+    clear_input();
+    for (int i = 0; i < N_INPUT-1; i++)
+        H[i] = inputs[i];
+}
+
 /* Local field of neuron i */
 double local_field(int i) {
-    double h = 0.0;
+    double h = H[i];
     for (int j = 0; j < N_TOTAL; j++)
         h += J[i][j] * spin[j];
     return h;

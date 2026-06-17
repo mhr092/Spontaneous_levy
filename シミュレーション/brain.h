@@ -17,6 +17,7 @@
 extern double J[N_TOTAL][N_TOTAL];
 extern int    spin[N_TOTAL];
 extern double T;
+extern double H[N_TOTAL];
 
 /* Function declarations */
 double rand_double(void);
@@ -24,6 +25,8 @@ int is_connected(int i, int j);
 void init_weights(void);
 void load_J(const char *filename);
 void init_spins(void);
+void clear_input(void);
+void set_input(double *inputs);
 double local_field(int i);
 void metropolis_step(int i);
 void metropolis_sweep(void);
